@@ -1101,6 +1101,8 @@ function enterEditMode() {
   document.getElementById("e-s-note").value    = a.SettleNote || "";
   { const el = document.getElementById("e-s-month"); if (el) el.value = a.SettleMonth || ""; }
   updateSettleCalcFromInputs();
+  // Edycja zawsze pokazuje pola rozliczenia (stawka dzienna, wynagrodzenie, koszty), bez szukania przycisku „Rozlicz audyt”
+  if (!window.settleFieldsMissing) { const sb = document.getElementById("settle-body"); if (sb) sb.classList.remove("hidden"); }
   document.getElementById("modal-overlay").classList.add("edit-mode");
   editSnapshot = editStateSnapshot();
   updatePlanAuditBtn(originalAuditDate);
