@@ -1000,13 +1000,9 @@ function openModal(id) {
   { const ms = document.getElementById("m-site"); if (ms) ms.textContent = hasSite(a) ? siteText(a) : "jak adres rejestrowy";
     const mt = document.getElementById("m-time"); if (mt) mt.textContent = timeLabel(a) ? timeLabel(a) + (a.EndTime ? "" : " (koniec: " + addHours(a.StartTime, DEFAULT_AUDIT_HOURS) + ")") : "—"; }
   const mapsLink = document.getElementById("m-maps-link");
-  const addrParts = siteParts(a).filter(Boolean);   // trasa prowadzi do miejsca audytu
-  if (addrParts.length) {
-    const q = encodeURIComponent(addrParts.join(", "));
-    const isApple = /iPad|iPhone|Macintosh/.test(navigator.userAgent) && !window.MSStream;
-    mapsLink.href = isApple
-      ? `https://maps.apple.com/?daddr=${q}`
-      : `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  const route = routeUrl(a);   // zawsze Google Maps; trasa prowadzi do miejsca audytu
+  if (route) {
+    mapsLink.href = route;
     mapsLink.classList.remove("hidden");
   } else {
     mapsLink.classList.add("hidden");
